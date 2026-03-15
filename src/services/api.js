@@ -42,6 +42,7 @@ export const courseService = {
   getMyCourses: () => api.get('/student/my-courses'),
   createCourse: (data) => api.post('/instructor/courses', data),
   getInstructorCourses: () => api.get('/instructor/my-courses'),
+  addLesson: (courseId, data) => api.post(`/instructor/courses/${courseId}/lessons`, data),
 };
 
 export default api;
