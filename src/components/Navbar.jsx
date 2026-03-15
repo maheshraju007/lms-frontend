@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
@@ -10,35 +10,41 @@ const Navbar = () => {
     navigate('/login');
   };
 
+  const linkClass = ({ isActive }) =>
+    isActive ? 'text-white font-semibold border-b-2 border-white pb-0.5' : 'text-indigo-200 hover:text-white transition';
+
   return (
     <nav className="bg-indigo-600 text-white shadow-lg">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center h-16">
-          <Link to="/" className="text-2xl font-bold">
+          <NavLink to="/" className="text-2xl font-bold tracking-tight">
             LMS Platform
-          </Link>
-          
+          </NavLink>
+
           <div className="flex items-center gap-6">
             {user ? (
               <>
-                <Link to="/dashboard" className="hover:text-indigo-200">Dashboard</Link>
+                <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
                 {user.role === 'INSTRUCTOR' && (
-                  <Link to="/instructor/courses" className="hover:text-indigo-200">My Courses</Link>
+                  <NavLink to="/instructor/courses" className={linkClass}>My Courses</NavLink>
                 )}
                 {user.role === 'STUDENT' && (
-                  <Link to="/student/courses" className="hover:text-indigo-200">Browse Courses</Link>
+                  <>
+                    <NavLink to="/student/courses" className={linkClass}>Browse</NavLink>
+                    <NavLink to="/student/my-courses" className={linkClass}>My Courses</NavLink>
+                  </>
                 )}
-                <span className="text-sm">Welcome, {user.firstName}</span>
-                <button onClick={handleLogout} className="bg-indigo-700 px-4 py-2 rounded hover:bg-indigo-800">
+                <span className="text-sm text-indigo-200">Hi, {user.firstName}</span>
+                <button onClick={handleLogout} className="bg-indigo-700 px-4 py-2 rounded hover:bg-indigo-800 text-sm">
                   Logout
                 </button>
               </>
             ) : (
               <>
-                <Link to="/login" className="hover:text-indigo-200">Login</Link>
-                <Link to="/register" className="bg-indigo-700 px-4 py-2 rounded hover:bg-indigo-800">
+                <NavLink to="/login" className={linkClass}>Login</NavLink>
+                <NavLink to="/register" className="bg-indigo-700 px-4 py-2 rounded hover:bg-indigo-800 text-sm">
                   Register
-                </Link>
+                </NavLink>
               </>
             )}
           </div>

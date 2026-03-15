@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -11,6 +11,7 @@ import MyCourses from './pages/MyCourses';
 import InstructorCourses from './pages/InstructorCourses';
 import CreateCourse from './pages/CreateCourse';
 import CourseDetail from './pages/CourseDetail';
+import NotFound from './pages/NotFound';
 
 function App() {
   return (
@@ -59,7 +60,7 @@ function App() {
               </ProtectedRoute>
             } />
             
-            <Route path="*" element={<Navigate to="/" />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </Router>
